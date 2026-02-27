@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Candidatura para Docentes</title>
+    <style>
+        /* Estilos de Acessibilidade */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            /* Alto contraste: texto escuro em fundo claro */
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+            padding: 20px;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Títulos - Contraste forte */
+        h1 {
+            color: #000000;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            line-height: 1.3;
+            border-bottom: 3px solid #000000;
+            padding-bottom: 15px;
+        }
+
+        /* Fieldsets: grupos de formulário bem definidos */
+        fieldset {
+            border: 2px solid #1A1A1A;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            background-color: #F9F9F9;
+        }
+
+        legend {
+            color: #000000;
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 0 10px;
+            background-color: #FFFFFF;
+            margin-left: -10px;
+        }
+
+        /* Labels: texto bem visível */
+        label {
+            display: block;
+            color: #1A1A1A;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            margin-top: 15px;
+        }
+
+        /* Inputs de texto: espaço adequado e contraste */
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            border: 2px solid #999999;
+            border-radius: 4px;
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        /* Foco visível - essencial para acessibilidade por teclado */
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        textarea:focus,
+        button:focus,
+        input[type="checkbox"]:focus + label,
+        input[type="radio"]:focus + label {
+            outline: 3px solid #0066CC;
+            outline-offset: 2px;
+        }
+
+        /* Hover para inputs */
+        input[type="text"]:hover,
+        input[type="email"]:hover,
+        input[type="number"]:hover,
+        textarea:hover {
+            border-color: #0066CC;
+            background-color: #F0F7FF;
+        }
+
+        /* Checkbox e Radio buttons */
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            margin-top: 5px;
+            cursor: pointer;
+            border: 2px solid #999999;
+        }
+
+        /* Labels para checkbox/radio em linha */
+        div {
+            margin-bottom: 15px;
+        }
+
+        input[type="checkbox"] + label,
+        input[type="radio"] + label {
+            display: inline;
+            margin: 0;
+            margin-left: 8px;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        /* Textarea */
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Botões: contraste e tamanho adequado */
+        button {
+            display: inline-block;
+            padding: 12px 24px;
+            margin-right: 10px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: 2px solid #000000;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            line-height: 1.4;
+        }
+
+        button[type="submit"] {
+            background-color: #0066CC;
+            color: #FFFFFF;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #0052A3;
+            border-color: #0052A3;
+        }
+
+        button[type="reset"] {
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+        }
+
+        button[type="reset"]:hover {
+            background-color: #E8E8E8;
+            border-color: #0066CC;
+        }
+
+        button:focus {
+            outline: 3px solid #0066CC;
+            outline-offset: 2px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            fieldset {
+                padding: 15px;
+            }
+
+            button {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+
+        /* Skip link para acessibilidade avançada (opcional) */
+        a.skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background-color: #000000;
+            color: #FFFFFF;
+            padding: 8px;
+            z-index: 100;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        a.skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Formulário de Candidatura para Docentes</h1>
+        
+        <form id="formulario-candidatura" name="formularioCandidatura">
+            
+            <!-- Campo: Nome Completo -->
+            <fieldset>
+                <legend>Dados Pessoais</legend>
+                
+                <div>
+                    <label for="nome-completo">Nome Completo:</label>
+                    <input type="text" id="nome-completo" name="Nome" required aria-required="true">
+                </div>
+                
+                <div>
+                    <label for="email-candidato">E-mail:</label>
+                    <input type="email" id="email-candidato" name="email" required aria-required="true">
+                </div>
+                
+                <div>
+                    <label for="idade-candidato">Idade:</label>
+                    <input type="number" id="idade-candidato" name="idade" min="18" aria-required="true">
+                </div>
+            </fieldset>
+
+            <!-- Campo: Matérias / Assuntos -->
+            <fieldset>
+                <legend>Para qual matéria você está se candidatando para lecionar?</legend>
+                
+                <div>
+                    <input type="checkbox" id="portugues" name="assunto" value="Português">
+                    <label for="portugues">Português</label>
+                </div>
+                
+                <div>
+                    <input type="checkbox" id="matematica" name="assunto" value="Matemática">
+                    <label for="matematica">Matemática</label>
+                </div>
+                
+                <div>
+                    <input type="checkbox" id="historia" name="assunto" value="História">
+                    <label for="historia">História</label>
+                </div>
+                
+                <div>
+                    <input type="checkbox" id="biologia" name="assunto" value="Biologia">
+                    <label for="biologia">Biologia</label>
+                </div>
+                
+                <div>
+                    <input type="checkbox" id="ciencias" name="assunto" value="Ciências">
+                    <label for="ciencias">Ciências</label>
+                </div>
+                
+                <div>
+                    <input type="checkbox" id="artes" name="assunto" value="Artes">
+                    <label for="artes">Artes</label>
+                </div>
+            </fieldset>
+
+            <!-- Campo: Turnos Disponíveis -->
+            <fieldset>
+                <legend>Turnos Disponíveis:</legend>
+                
+                <div>
+                    <input type="checkbox" id="turno-manha" name="turnos disponíveis" value="Manhã">
+                    <label for="turno-manha">Manhã</label>
+                </div>
+                
+                <div>
+                    <input type="checkbox" id="turno-tarde" name="turnos disponíveis" value="Tarde">
+                    <label for="turno-tarde">Tarde</label>
+                </div>
+                
+                <div>
+                    <input type="checkbox" id="turno-noite" name="turnos disponíveis" value="Noite">
+                    <label for="turno-noite">Noite</label>
+                </div>
+            </fieldset>
+
+            <!-- Campo: Nível de Escolaridade -->
+            <fieldset>
+                <legend>Nível de Escolaridade:</legend>
+                
+                <div>
+                    <input type="radio" id="ens-superior" name="escolaridade" value="Ensino Superior Completo" required aria-required="true">
+                    <label for="ens-superior">Ensino Superior Completo</label>
+                </div>
+                
+                <div>
+                    <input type="radio" id="cursando-mestrado" name="escolaridade" value="Cursando Mestrado" required aria-required="true">
+                    <label for="cursando-mestrado">Cursando Mestrado</label>
+                </div>
+                
+                <div>
+                    <input type="radio" id="mestrado-completo" name="escolaridade" value="Mestrado Completo" required aria-required="true">
+                    <label for="mestrado-completo">Mestrado Completo</label>
+                </div>
+                
+                <div>
+                    <input type="radio" id="cursando-doutorado" name="escolaridade" value="Cursando Doutorado" required aria-required="true">
+                    <label for="cursando-doutorado">Cursando Doutorado</label>
+                </div>
+                
+                <div>
+                    <input type="radio" id="doutorado-completo" name="escolaridade" value="Doutorado Completo" required aria-required="true">
+                    <label for="doutorado-completo">Doutorado Completo</label>
+                </div>
+            </fieldset>
+
+            <!-- Campo: Descrição -->
+            <fieldset>
+                <legend>Descrição Adicional:</legend>
+                
+                <label for="descricao">Conte-nos um pouco sobre sua experiência profissional:</label>
+                <textarea id="descricao" name="descrição" rows="5" cols="40"></textarea>
+            </fieldset>
+
+            <!-- Botão de Envio -->
+            <div>
+                <button type="submit">Enviar Candidatura</button>
+                <button type="reset">Limpar Formulário</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
